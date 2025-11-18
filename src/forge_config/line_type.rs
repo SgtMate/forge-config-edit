@@ -1,5 +1,7 @@
 use crate::forge_config::error::Error;
 
+#[derive(Debug)]
+#[derive(PartialEq)]
 pub enum LineTypes {
   KeyValuePair,
   TreeStart,
@@ -28,7 +30,6 @@ impl TryFrom<&str> for LineTypes {
       first_char = next_char
     }
 
-
     let line_type = if first_char.is_ascii_lowercase() {
       LineTypes::TreeStart
     } else if first_char.is_ascii_uppercase() {
@@ -40,9 +41,91 @@ impl TryFrom<&str> for LineTypes {
     } else if first_char.is_whitespace() {
       LineTypes::WhiteSpace
     } else {
-      return Err(Error::UnkownLineType)
+      return Err(Error::UnknownLineType)
     };
 
     Ok(line_type)
+  }
+}
+
+#[cfg(test)]
+mod tests {
+  use crate::forge_config::line_type::LineTypes;
+
+  #[test]
+  fn test_try_from_for_comment_line() {
+    let line_str = "# This is a comment\n";
+    let expected = LineTypes::Comment;
+
+    let line_type = LineTypes::try_from(line_str).unwrap();
+
+    assert_eq!(expected, line_type);
+  }
+
+  #[test]
+  fn test_try_from_for_tree_start_line() {
+    let line_str = "sometree {";
+    let expected = LineTypes::TreeStart;
+
+    let line_type = LineTypes::try_from(line_str).unwrap();
+
+    assert_eq!(expected, line_type);
+  }
+  #[test]
+  fn test_try_from_for_tree_end_line() {
+    let line_str = "}";
+    let expected = LineTypes::TreeEnd;
+
+    let line_type = LineTypes::try_from(line_str).unwrap();
+
+    assert_eq!(expected, line_type);
+  }
+
+  #[test]
+  fn test_try_from_for_whitespace_line() {
+    let line_str = "   ";
+    let expected = LineTypes::WhiteSpace;
+
+    let line_type = LineTypes::try_from(line_str).unwrap();
+
+    assert_eq!(expected, line_type);
+  }
+
+  #[test]
+  fn test_try_from_for_whitespace_line_variant_2() {
+    let line_str = "";
+    let expected = LineTypes::WhiteSpace;
+
+    let line_type = LineTypes::try_from(line_str).unwrap();
+
+    assert_eq!(expected, line_type);
+  }
+
+  #[test]
+  fn test_try_from_for_keyvalue_pair_line() {
+    let line_str = "S:key=value";
+    let expected = LineTypes::KeyValuePair;
+
+    let line_type = LineTypes::try_from(line_str).unwrap();
+
+    assert_eq!(expected, line_type);
+  }
+
+  #[test]
+  fn test_try_from_for_unknown_line_type() {
+    let line_str = "-";
+
+    let line_type = LineTypes::try_from(line_str);
+    assert!(line_type.is_err());
+  }
+
+  #[test]
+  fn test_try_from_for_line_beginning_with_quotation() {
+    let line_str = "\"some tree\" {";
+    let expected = LineTypes::TreeStart;
+
+    let line_type = LineTypes::try_from(line_str).unwrap();
+    assert_eq!(expected, line_type);
+
   }
 }
