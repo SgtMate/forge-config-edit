@@ -20,15 +20,8 @@ impl Display for Array {
     }
 }
 impl Node for Array {
-    fn name(&self) -> &str {
-        self.name.as_str()
-    }
 
-    fn comments(&self) -> &[String] {
-        self.comments.as_slice()
-    }
-
-    fn export(&self, s: &mut String, indent: usize, skip_root: bool) {
+    fn export(&self, s: &mut String, indent: usize, _skip_root: bool) {
         let indent_string = " ".repeat(indent);
         s.push_str(&indent_string);
         s.push_str(&format!("{}:{} {}", self.datatype, self.name, NAME_VALUE_SEPARATOR));

@@ -11,12 +11,16 @@
     </cargoProject>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7ee57940-fff4-48fb-87d3-1f1750473ca5" name="Changes" comment="add discord notification to gh action">
+    <list default="true" id="7ee57940-fff4-48fb-87d3-1f1750473ca5" name="Changes" comment="add integration tests to check parsing">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out.cfg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out.txt" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/forge_config/array.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/forge_config/array.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/forge_config/line_type.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/forge_config/line_type.rs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/forge_config/node.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/forge_config/node.rs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/forge_config/tree.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/forge_config/tree.rs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/forge_config/value_pair.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/forge_config/value_pair.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.rs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,6 +38,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "EricMiddelhove"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "git@github.com:EricMiddelhove/forge-config-edit.git",
+    "accountId": "341b7d5e-77d0-4563-bf25-4d3443880be2"
+  }
+}]]></component>
   <component name="MacroExpansionManager">
     <option name="directoryName" value="ND7ndnS8" />
   </component>
@@ -55,8 +71,10 @@
     "Cargo.Test tree::tests.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.rust.reset.selective.auto.import": "true",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "git-widget-placeholder": "main",
     "junie.onboarding.icon.badge.shown": "true",
     "node.js.detected.package.eslint": "true",
@@ -68,6 +86,7 @@
     "org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon": "",
     "org.rust.first.attach.projects": "true",
     "settings.editor.selected.configurable": "preferences.lookFeel",
+    "to.speed.mode.migration.done": "true",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
@@ -212,6 +231,7 @@
       <workItem from="1763242816566" duration="1164000" />
       <workItem from="1763247857034" duration="1446000" />
       <workItem from="1763329408611" duration="627000" />
+      <workItem from="1763500899450" duration="2599000" />
     </task>
     <task id="LOCAL-00001" summary="add discord notification to gh action">
       <option name="closed" value="true" />
@@ -221,7 +241,15 @@
       <option name="project" value="LOCAL" />
       <updated>1763495314087</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="add integration tests to check parsing">
+      <option name="closed" value="true" />
+      <created>1763500281513</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1763500281513</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -243,7 +271,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="add discord notification to gh action" />
-    <option name="LAST_COMMIT_MESSAGE" value="add discord notification to gh action" />
+    <MESSAGE value="add integration tests to check parsing" />
+    <option name="LAST_COMMIT_MESSAGE" value="add integration tests to check parsing" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -255,8 +284,13 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="com.jetbrains.cidr.execution.debugger.OCBreakpointType">
           <url>file://$PROJECT_DIR$/src/forge_config/tree.rs</url>
-          <line>229</line>
+          <line>222</line>
           <option name="timeStamp" value="19" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="com.jetbrains.cidr.execution.debugger.OCBreakpointType">
+          <url>file://$PROJECT_DIR$/src/main.rs</url>
+          <line>18</line>
+          <option name="timeStamp" value="21" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

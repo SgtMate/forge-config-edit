@@ -1,5 +1,3 @@
-use crate::forge_config::error::Error;
-
 #[derive(Debug)]
 #[derive(PartialEq)]
 pub enum LineTypes {

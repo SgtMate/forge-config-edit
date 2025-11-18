@@ -1,7 +1,6 @@
-use std::fmt::{Debug, Display, Formatter, Pointer};
+use std::fmt::{Debug, Display, Formatter};
 use crate::forge_config::node::{Node};
 use crate::forge_config::error::Error;
-use std::str::Lines;
 
 static DATATYPE_NAME_SEPARATOR: char = ':';
 static NAME_VALUE_SEPARATOR: char = '=';
@@ -48,15 +47,8 @@ impl Display for ValuePair {
   }
 }
 impl Node for ValuePair {
-  fn name(&self) -> &str {
-    &self.name
-  }
 
-  fn comments(&self) -> &[String] {
-    &self.comments
-  }
-
-  fn export(&self, s: &mut String, indent: usize, skip_root: bool) {
+  fn export(&self, s: &mut String, indent: usize, _skip_root: bool) {
     let indent_string = " ".repeat(indent);
 
     for comment in &self.comments {

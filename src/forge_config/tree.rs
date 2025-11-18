@@ -102,13 +102,6 @@ impl PartialEq for Tree {
 }
 
 impl Node for Tree {
-  fn name(&self) -> &str {
-    &self.name.trim()
-  }
-
-  fn comments(&self) -> &[String] {
-    &self.comments
-  }
 
   fn export(&self, s: &mut String, indent: usize, skip_root: bool) {
     let indent_string = " ".repeat(indent.saturating_sub(1));
