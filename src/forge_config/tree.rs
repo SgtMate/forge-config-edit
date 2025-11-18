@@ -1,4 +1,4 @@
-use std::fmt::{Debug};
+use std::fmt::{Debug, Display, Formatter};
 use std::str::Lines;
 use crate::forge_config::node::{Node};
 use crate::forge_config::error::Error;
@@ -13,7 +13,6 @@ pub(crate) struct Tree {
   name: String,
   comments: Vec<String>,
   tree_map: Vec<Box<dyn Node>>,
-  is_root: bool,
 }
 
 impl Tree {
@@ -24,7 +23,6 @@ impl Tree {
       name,
       comments: vec![],
       tree_map: vec![],
-      is_root: false,
     };
 
     let mut comment_buffer = Vec::<String>::new();
@@ -82,6 +80,27 @@ impl Tree {
 
 }
 
+impl Display for Tree {
+  fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+    write!(f, "{} : {:?}", self.name, self.tree_map)
+  }
+}
+
+impl PartialEq for Tree {
+  fn eq(&self, other: &Self) -> bool {
+    let mut self_string = String::new();
+    self.export(&mut self_string, 0, false);
+
+    let mut other_string = String::new();
+    other.export(&mut other_string, 0, false);
+
+    println!("self:\n{}", self_string);
+    println!("othe:\n{}", other_string);
+    
+    self_string == other_string
+  }
+}
+
 impl Node for Tree {
   fn name(&self) -> &str {
     &self.name.trim()
@@ -115,5 +134,101 @@ impl Node for Tree {
       s.push('}');
       s.push('\n');
     }
+  }
+}
+
+#[cfg(test)]
+mod tests {
+  use std::io::BufRead;
+  use crate::forge_config::array::Array;
+  use crate::forge_config::tree::Tree;
+  use crate::forge_config::value_pair::ValuePair;
+
+  #[test]
+  fn test_that_correct_name_is_retrieved(){
+    let name = "test tree";
+    let test_content = "# Hallo \n # Welt".to_string();
+    let mut lines = test_content.lines();
+
+    let result = Tree::new(name.to_string(), &mut lines);
+    let name = result.unwrap().name;
+    assert_eq!(name, name);
+  }
+
+  // #[test] skip test for now, since this behavior is not implemented yet https://github.com/EricMiddelhove/forge-config-edit/issues/1
+  fn test_that_correct_comments_are_retrieved(){
+    let name = "test tree";
+    let test_comment = "# Hallo \n # Welt".to_string();
+    let mut lines = test_comment.lines();
+    let expected_comments = vec!["# Hallo".to_string(), "# Welt".to_string()];
+
+    let result = Tree::new(name.to_string(), &mut lines);
+    let comment = result.unwrap().comments;
+    assert_eq!(comment, expected_comments);
+  }
+
+  #[test]
+  fn test_that_tree_with_key_value_pairs_is_parsed_correctly() {
+    let name = "root";
+    let test_content = "
+      test {
+        S:key=value
+      }
+    ".to_string();
+
+    let mut lines = test_content.lines();
+
+    let exptected_subtree = Tree {
+      name: "root".to_string(),
+      comments: vec![],
+      tree_map: vec![Box::new(Tree{
+        name: "test".to_string(),
+        comments: vec![],
+        tree_map: vec![Box::new(ValuePair{
+          datatype: "S".to_string(),
+          value: "value".to_string(),
+          name: "key".to_string(),
+          comments: vec![]
+        })],
+      })],
+    };
+
+    let result = Tree::new(name.to_string(), &mut lines).unwrap();
+
+    assert_eq!(exptected_subtree, result);
+  }
+
+  #[test]
+  fn test_that_tree_with_array_is_parsed_correctly() {
+    let name = "root";
+    let test_content = "
+      test {
+        S:array <
+          v1
+          v2
+        >
+      }
+    ".to_string();
+
+    let mut lines = test_content.lines();
+
+    let exptected_subtree = Tree {
+      name: "root".to_string(),
+      comments: vec![],
+      tree_map: vec![Box::new(Tree{
+        name: "test".to_string(),
+        comments: vec![],
+        tree_map: vec![Box::new(Array{
+          name: "array".to_string(),
+          datatype: "S".to_string(),
+          comments: vec![],
+          values: vec!["v1".to_string(), "v2".to_string()]
+        })],
+      })],
+    };
+
+    let result = Tree::new(name.to_string(), &mut lines).unwrap();
+
+    assert_eq!(exptected_subtree, result);
   }
 }

@@ -1,16 +1,24 @@
+use std::fmt::{Display, Formatter};
 use std::str::Lines;
 use crate::forge_config::line_type::LineTypes;
 use crate::forge_config::node::Node;
 static DATATYPE_NAME_SEPARATOR: char = ':';
 static NAME_VALUE_SEPARATOR: char = '<';
 static VALUE_END_SEPARATOR: char = '>';
+
+#[derive(Debug, PartialEq)]
 pub(crate) struct Array{
-    name: String,
-    datatype: String,
-    comments: Vec<String>,
-    values: Vec<String>,
+    pub(crate) name: String,
+    pub(crate) datatype: String,
+    pub(crate) comments: Vec<String>,
+    pub(crate) values: Vec<String>,
 }
 
+impl Display for Array {
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}:{} < {} >", self.datatype, self.name, self.values.join(";" ))
+    }
+}
 impl Node for Array {
     fn name(&self) -> &str {
         self.name.as_str()
@@ -68,6 +76,9 @@ impl Array {
 
         let datatype = headline.chars().nth(0).unwrap().to_string();
 
+        let name = name.trim().to_string();
+        let datatype = datatype.trim().to_string();
+        
         Array {
             name,
             comments,
