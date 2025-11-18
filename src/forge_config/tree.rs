@@ -66,6 +66,12 @@ impl Tree {
         LineTypes::Comment => {
           comment_buffer.push(line.to_string());
         },
+        LineTypes::ArrayStart => {
+          todo!()
+        },
+        LineTypes::ArrayEnd => {
+          todo!()
+        }
       }
     }
 

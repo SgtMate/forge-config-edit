@@ -11,9 +11,10 @@
     </cargoProject>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7ee57940-fff4-48fb-87d3-1f1750473ca5" name="Changes" comment="">
+    <list default="true" id="7ee57940-fff4-48fb-87d3-1f1750473ca5" name="Changes" comment="whitespace things">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/forge_config/line_type.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/forge_config/line_type.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/forge_config/tree.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/forge_config/tree.rs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -60,6 +61,8 @@
     "Cargo.Run.executor": "Run",
     "Cargo.Test forge_config::line_type::tests::test_try_from_for_comment_line.executor": "Run",
     "Cargo.Test forge_config::line_type::tests::test_try_from_for_line_beginning_with_quotation.executor": "Run",
+    "Cargo.Test forge_config::line_type::tests::test_try_from_for_line_for_array_end.executor": "Run",
+    "Cargo.Test forge_config::line_type::tests::test_try_from_for_line_for_array_start.executor": "Run",
     "Cargo.Test forge_config::line_type::tests::test_try_from_for_unknown_line_type.executor": "Run",
     "Cargo.Test line_type::tests.executor": "Coverage",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
@@ -91,7 +94,7 @@
       <recent name="$PROJECT_DIR$/parsing_examples" />
     </key>
   </component>
-  <component name="RunManager" selected="Cargo.Test line_type::tests">
+  <component name="RunManager" selected="Cargo.Test forge_config::line_type::tests::test_try_from_for_line_for_array_end">
     <configuration name="Run" type="CargoCommandRunConfiguration" factoryName="Cargo Command">
       <option name="command" value="run --package forge-config-edit --bin forge-config-edit" />
       <option name="workingDirectory" value="file://$PROJECT_DIR$" />
@@ -109,9 +112,8 @@
         <option name="CARGO.BUILD_TASK_PROVIDER" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Test forge_config::line_type::tests::test_try_from_for_comment_line" type="CargoCommandRunConfiguration" factoryName="Cargo Command" temporary="true">
-      <option name="buildProfileId" value="test" />
-      <option name="command" value="test --package forge-config-edit --bin forge-config-edit forge_config::line_type::tests::test_try_from_for_comment_line -- --exact" />
+    <configuration name="Test forge_config::line_type::tests::test_try_from_for_line_beginning_with_quotation" type="CargoCommandRunConfiguration" factoryName="Cargo Command" temporary="true">
+      <option name="command" value="test --package forge-config-edit --bin forge-config-edit forge_config::line_type::tests::test_try_from_for_line_beginning_with_quotation -- --exact" />
       <option name="workingDirectory" value="file://$PROJECT_DIR$" />
       <envs />
       <option name="emulateTerminal" value="true" />
@@ -127,8 +129,25 @@
         <option name="CARGO.BUILD_TASK_PROVIDER" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Test forge_config::line_type::tests::test_try_from_for_line_beginning_with_quotation" type="CargoCommandRunConfiguration" factoryName="Cargo Command" temporary="true">
-      <option name="command" value="test --package forge-config-edit --bin forge-config-edit forge_config::line_type::tests::test_try_from_for_line_beginning_with_quotation -- --exact" />
+    <configuration name="Test forge_config::line_type::tests::test_try_from_for_line_for_array_end" type="CargoCommandRunConfiguration" factoryName="Cargo Command" temporary="true">
+      <option name="command" value="test --package forge-config-edit --bin forge-config-edit forge_config::line_type::tests::test_try_from_for_line_for_array_end -- --exact" />
+      <option name="workingDirectory" value="file://$PROJECT_DIR$" />
+      <envs />
+      <option name="emulateTerminal" value="true" />
+      <option name="channel" value="DEFAULT" />
+      <option name="requiredFeatures" value="true" />
+      <option name="allFeatures" value="false" />
+      <option name="withSudo" value="false" />
+      <option name="buildTarget" value="REMOTE" />
+      <option name="backtrace" value="SHORT" />
+      <option name="isRedirectInput" value="false" />
+      <option name="redirectInputPath" value="" />
+      <method v="2">
+        <option name="CARGO.BUILD_TASK_PROVIDER" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Test forge_config::line_type::tests::test_try_from_for_line_for_array_start" type="CargoCommandRunConfiguration" factoryName="Cargo Command" temporary="true">
+      <option name="command" value="test --package forge-config-edit --bin forge-config-edit forge_config::line_type::tests::test_try_from_for_line_for_array_start -- --exact" />
       <option name="workingDirectory" value="file://$PROJECT_DIR$" />
       <envs />
       <option name="emulateTerminal" value="true" />
@@ -180,10 +199,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Cargo.Test forge_config::line_type::tests::test_try_from_for_line_for_array_end" />
+        <item itemvalue="Cargo.Test forge_config::line_type::tests::test_try_from_for_line_for_array_start" />
         <item itemvalue="Cargo.Test line_type::tests" />
         <item itemvalue="Cargo.Test forge_config::line_type::tests::test_try_from_for_line_beginning_with_quotation" />
         <item itemvalue="Cargo.Test forge_config::line_type::tests::test_try_from_for_unknown_line_type" />
-        <item itemvalue="Cargo.Test forge_config::line_type::tests::test_try_from_for_comment_line" />
       </list>
     </recent_temporary>
   </component>
@@ -207,8 +227,17 @@
       <workItem from="1763247857034" duration="901000" />
       <workItem from="1763366877807" duration="58000" />
       <workItem from="1763366952839" duration="4665000" />
-      <workItem from="1763453610835" duration="1385000" />
+      <workItem from="1763453610835" duration="2472000" />
     </task>
+    <task id="LOCAL-00001" summary="whitespace things">
+      <option name="closed" value="true" />
+      <created>1763455018152</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1763455018152</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -227,6 +256,10 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="whitespace things" />
+    <option name="LAST_COMMIT_MESSAGE" value="whitespace things" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

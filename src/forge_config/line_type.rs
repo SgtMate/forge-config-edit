@@ -7,6 +7,8 @@ pub enum LineTypes {
   TreeStart,
   TreeEnd,
   WhiteSpace,
+  ArrayStart,
+  ArrayEnd,
   Comment,
 }
 
@@ -19,28 +21,40 @@ impl TryFrom<&str> for LineTypes {
       Some(first_char) => first_char,
       None => return Ok(LineTypes::WhiteSpace)
     };
-    
+
     if first_char == '"' {
       let next_char = line.trim().chars().nth(1);
       let next_char = match next_char {
         Some(first_char) => first_char,
         None => return Ok(LineTypes::WhiteSpace)
       };
-      
+
       first_char = next_char
     }
 
     let line_type = if first_char.is_ascii_lowercase() {
       LineTypes::TreeStart
     } else if first_char.is_ascii_uppercase() {
-      LineTypes::KeyValuePair
+      let last_char = line.trim().chars().last();
+      let last_char = match last_char {
+        Some(last_char) => last_char,
+        _ => { ' ' }
+      };
+
+      if last_char == '<' {
+        LineTypes::ArrayStart
+      } else {
+        LineTypes::KeyValuePair
+      }
     } else if first_char == '#' {
       LineTypes::Comment
     } else if first_char == '}' {
       LineTypes::TreeEnd
     } else if first_char.is_whitespace() {
       LineTypes::WhiteSpace
-    } else {
+    } else if first_char == '>' {
+      LineTypes::ArrayEnd
+    }else {
       return Err(Error::UnknownLineType)
     };
 
@@ -127,5 +141,23 @@ mod tests {
     let line_type = LineTypes::try_from(line_str).unwrap();
     assert_eq!(expected, line_type);
 
+  }
+
+  #[test]
+  fn test_try_from_for_line_for_array_start() {
+    let line_str = "S:times <";
+    let expected = LineTypes::ArrayStart;
+
+    let line_type = LineTypes::try_from(line_str).unwrap();
+    assert_eq!(expected, line_type);
+  }
+
+  #[test]
+  fn test_try_from_for_line_for_array_end() {
+    let line_str = ">";
+    let expected = LineTypes::ArrayEnd;
+
+    let line_type = LineTypes::try_from(line_str).unwrap();
+    assert_eq!(expected, line_type);
   }
 }
