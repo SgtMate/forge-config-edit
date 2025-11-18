@@ -64,5 +64,6 @@ impl Node for ValuePair {
 
     s.push_str(format!("{}:{}={}", self.datatype, self.name, self.value).as_str());
     s.push('\n');
+    s.push('\n');
   }
 }

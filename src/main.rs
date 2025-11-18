@@ -1,4 +1,3 @@
-mod value_pair;
 mod forge_config;
 
 use std::fs::File;
@@ -9,7 +8,7 @@ use forge_config::node::Node;
 
 fn main(){
 
-    let mut file = File::open("/Users/ericmiddelhove/Development/forge-config-edit/examples/Avaritia.cfg").unwrap();
+    let mut file = File::open("examples/serverutilities.cfg").unwrap();
 
     let mut buffer: Vec<u8> = Vec::new();
     let res = file.read_to_end(&mut buffer);

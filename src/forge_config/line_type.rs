@@ -10,23 +10,24 @@ pub enum LineTypes {
   ArrayStart,
   ArrayEnd,
   Comment,
+  Unknown,
 }
 
-impl TryFrom<&str> for LineTypes {
-  type Error = Error;
-  fn try_from(line: &str) -> Result<Self, Error> {
+impl From<&str> for LineTypes {
+
+  fn from(line: &str) -> Self {
     let first_char = line.trim().chars().nth(0);
 
     let mut first_char = match first_char {
       Some(first_char) => first_char,
-      None => return Ok(LineTypes::WhiteSpace)
+      None => return LineTypes::WhiteSpace
     };
 
     if first_char == '"' {
       let next_char = line.trim().chars().nth(1);
       let next_char = match next_char {
         Some(first_char) => first_char,
-        None => return Ok(LineTypes::WhiteSpace)
+        None => return LineTypes::WhiteSpace
       };
 
       first_char = next_char
@@ -55,10 +56,10 @@ impl TryFrom<&str> for LineTypes {
     } else if first_char == '>' {
       LineTypes::ArrayEnd
     }else {
-      return Err(Error::UnknownLineType)
+      LineTypes::Unknown
     };
 
-    Ok(line_type)
+    line_type
   }
 }
 

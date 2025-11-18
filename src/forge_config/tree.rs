@@ -3,11 +3,10 @@ use std::str::Lines;
 use crate::forge_config::node::{Node};
 use crate::forge_config::error::Error;
 use crate::forge_config::line_type::LineTypes;
-use crate::value_pair::ValuePair;
+use crate::forge_config::value_pair::ValuePair;
+use crate::forge_config::array::Array;
 
 static SUBTREE_START_MARKER: char = '{';
-pub(crate) static SUBTREE_END_MARKER: char = '}';
-
 
 #[derive(Debug)]
 pub(crate) struct Tree {
@@ -39,7 +38,7 @@ impl Tree {
         Some(line) => line
       }.trim();
 
-      let line_type = LineTypes::try_from(line)?;
+      let line_type = LineTypes::from(line);
       match line_type {
         LineTypes::KeyValuePair => {
           let item = ValuePair::try_new(line, comment_buffer.clone())?;
@@ -67,10 +66,13 @@ impl Tree {
           comment_buffer.push(line.to_string());
         },
         LineTypes::ArrayStart => {
-          todo!()
+          let array = Array::new(line.to_string(), comment_buffer.clone(), lines);
+          comment_buffer = Vec::<String>::new();
+          tree.tree_map.push(Box::new(array));
         },
-        LineTypes::ArrayEnd => {
-          todo!()
+        LineTypes::ArrayEnd => {},
+        LineTypes::Unknown => {
+          return Err(Error::UnknownLineType)
         }
       }
     }
@@ -108,7 +110,6 @@ impl Node for Tree {
       node.export(s, indent+1, false);
     }
     if !skip_root {
-      s.push('\n');
       s.push('}');
       s.push('\n');
     }
