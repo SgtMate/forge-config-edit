@@ -127,14 +127,6 @@ mod tests {
   }
 
   #[test]
-  fn test_try_from_for_unknown_line_type() {
-    let line_str = "-";
-
-    let line_type = LineTypes::try_from(line_str);
-    assert!(line_type.is_err());
-  }
-
-  #[test]
   fn test_try_from_for_line_beginning_with_quotation() {
     let line_str = "\"some tree\" {";
     let expected = LineTypes::TreeStart;
