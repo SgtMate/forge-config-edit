@@ -92,7 +92,7 @@ impl Node for Tree {
   }
 
   fn export(&self, s: &mut String, indent: usize, skip_root: bool) {
-    let indent_string = " ".repeat(indent);
+    let indent_string = " ".repeat(indent.saturating_sub(1));
 
     for comment in &self.comments {
       s.push_str(&indent_string);
@@ -101,6 +101,7 @@ impl Node for Tree {
     }
 
     if !skip_root {
+      s.push_str(&indent_string);
       s.push_str(format!("{} ", &self.name).as_str());
       s.push(' ');
       s.push('{');
@@ -110,6 +111,7 @@ impl Node for Tree {
       node.export(s, indent+1, false);
     }
     if !skip_root {
+      s.push_str(&indent_string);
       s.push('}');
       s.push('\n');
     }
